@@ -10,6 +10,9 @@ gem "puma", "~> 8.0"
 # gem "jbuilder"
 gem "redis", "~> 5.4"
 
+# HTTP client for outbound API calls (e.g. VPNAPI)
+gem "faraday", "~> 2.13"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 
