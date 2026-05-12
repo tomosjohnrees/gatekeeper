@@ -42,9 +42,11 @@ module Gatekeeper
     config.api_only = true
 
     config.integrity_logger_adapter = nil
+    config.redis = nil
 
     config.after_initialize do
       config.integrity_logger_adapter ||= IntegrityLogger::Adapters::ActiveRecordAdapter
+      config.redis ||= Redis.new(url: ENV.fetch("REDIS_URL"))
     end
   end
 end
