@@ -40,5 +40,11 @@ module Gatekeeper
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
+
+    config.integrity_logger_adapter = nil
+
+    config.after_initialize do
+      config.integrity_logger_adapter ||= IntegrityLogger::Adapters::ActiveRecordAdapter
+    end
   end
 end
