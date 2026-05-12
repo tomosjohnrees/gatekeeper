@@ -24,14 +24,14 @@ RSpec.describe Vpnapi::Client do
   end
 
   describe "#lookup" do
-    it "fetches from the API and returns the parsed payload" do
+    it "fetches from the API and returns a Response wrapping the parsed payload" do
       stubs = Faraday::Adapter::Test::Stubs.new do |stub|
         stub.get("/api/#{ip}") { [ 200, {}, payload_json ] }
       end
 
       result = build_client(stubs).lookup(ip)
 
-      expect(result).to eq(payload)
+      expect(result).to eq(Vpnapi::Response.new(body: payload))
     end
 
     it "sends the API key as a query parameter" do

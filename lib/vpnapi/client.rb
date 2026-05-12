@@ -19,14 +19,14 @@ module Vpnapi
 
     def lookup(ip)
       cached = @cache.get(cache_key(ip))
-      return JSON.parse(cached) if cached.present?
+      return Response.new(body: JSON.parse(cached)) if cached.present?
 
       response = @http.get("/api/#{ip}", key: @api_key)
       return nil unless response.success?
 
       body = JSON.parse(response.body)
       @cache.setex(cache_key(ip), CACHE_TTL, response.body)
-      body
+      Response.new(body: body)
     rescue Faraday::Error, JSON::ParserError
       nil
     end
