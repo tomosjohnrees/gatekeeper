@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_12_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_12_185950) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -20,9 +20,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_12_130000) do
     t.datetime "created_at", null: false
     t.string "idfa", null: false
     t.string "ip"
-    t.boolean "proxy", default: false, null: false
-    t.boolean "rooted_device", default: false, null: false
-    t.boolean "vpn", default: false, null: false
+    t.boolean "proxy"
+    t.boolean "rooted_device"
+    t.boolean "vpn"
     t.index ["idfa"], name: "index_integrity_logs_on_idfa"
   end
 
