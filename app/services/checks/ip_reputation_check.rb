@@ -4,8 +4,8 @@ module Checks
       @client = client
     end
 
-    def call(ip:)
-      response = @client.lookup(ip)
+    def call(context)
+      response = @client.lookup(context.ip)
       return skipped_result if response.nil?
 
       proxy = response.proxy? || response.tor?
