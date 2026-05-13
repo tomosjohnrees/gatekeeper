@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe Checks::CountryWhitelist do
+RSpec.describe Eligibility::CountryWhitelist do
   let(:redis) { Rails.application.config.redis }
   let(:whitelist) { described_class.new(redis: redis) }
 

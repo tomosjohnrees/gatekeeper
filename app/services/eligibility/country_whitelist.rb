@@ -1,4 +1,4 @@
-module Checks
+class Eligibility
   class CountryWhitelist
     REDIS_KEY = "country_whitelist"
 
