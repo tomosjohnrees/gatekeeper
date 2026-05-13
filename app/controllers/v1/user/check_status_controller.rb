@@ -2,8 +2,14 @@ module V1
   module User
     class CheckStatusController < ApplicationController
       def create
-        check_status_request = CheckStatusRequest.new(params.permit(:idfa, :rooted_device))
-        raise InvalidRequest.new(check_status_request.details) unless check_status_request.valid?
+        context = Eligibility::Context.new(
+          idfa: params[:idfa],
+          rooted_device: params[:rooted_device],
+          ip: request.remote_ip,
+          country: request.headers["CF-IPCountry"]
+        )
+
+        raise InvalidRequest.new(context.details) unless context.valid?
 
         render json: { ban_status: "not_banned" }
       end
