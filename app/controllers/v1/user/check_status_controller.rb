@@ -11,7 +11,7 @@ module V1
 
         raise InvalidRequest.new(context.details) unless context.valid?
 
-        render json: { ban_status: "not_banned" }
+        render json: { ban_status: ::User::StatusCheck.call(context: context) }
       end
     end
   end
