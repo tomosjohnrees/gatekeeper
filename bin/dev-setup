@@ -4,3 +4,4 @@ set -euo pipefail
 cp -n .env.example .env || true
 docker compose build
 docker compose run --rm app bin/rails db:create db:migrate
+docker compose run --rm app bin/rails redis:seed_country_whitelist

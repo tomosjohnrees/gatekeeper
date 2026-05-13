@@ -1,0 +1,10 @@
+# ISO 3166-1 alpha-2 codes loaded into the Redis `country_whitelist` set
+# by `bin/rails redis:seed_country_whitelist`. Requests from any country
+# outside this list are rejected by Eligibility::Rules::Country.
+countries:
+  - GB
+  - US
+  - CA
+  - AU
+  - IE
+  - NZ

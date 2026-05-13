@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup build up down restart logs console shell test lint migrate db-reset bundle clean
+.PHONY: help setup build up down restart logs console shell test lint migrate db-reset seed bundle clean
 
 help: ## Show this help
 	@awk 'BEGIN {FS = ":.*##"; printf "Usage: make \033[36m<target>\033[0m\n\nTargets:\n"} /^[a-zA-Z_-]+:.*?##/ {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -39,6 +39,9 @@ migrate: ## Run pending DB migrations
 
 db-reset: ## Drop, recreate, and migrate the development DB
 	docker compose run --rm app bin/rails db:drop db:create db:migrate
+
+seed: ## Seed the Redis country whitelist from config/country_whitelist.yml
+	docker compose run --rm app bin/rails redis:seed_country_whitelist
 
 bundle: ## Run bundle install inside the app container
 	docker compose run --rm app bundle install
