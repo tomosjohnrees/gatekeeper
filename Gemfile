@@ -8,7 +8,7 @@ gem "pg", "~> 1.6"
 gem "puma", "~> 8.0"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 # gem "jbuilder"
-gem "redis", "~> 5.4"
+gem "redis", "~> 6.0"
 
 # HTTP client for outbound API calls (e.g. VPNAPI)
 gem "faraday", "~> 2.13"
